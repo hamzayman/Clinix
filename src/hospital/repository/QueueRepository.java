@@ -62,8 +62,7 @@ public class QueueRepository extends FileRepository<QueueEntry> {
     public List<QueueEntry> findByDoctor(String doctorId) {
         return findAll().stream()
                 .filter(q -> q.getAppointment() != null
-                        && q.getAppointment().getDoctor() != null
-                        && q.getAppointment().getDoctor().getDoctorId().equals(doctorId))
+                        && q.getAppointment().getDoctorId().equals(doctorId))
                 .sorted()
                 .toList();
     }
