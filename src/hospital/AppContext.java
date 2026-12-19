@@ -1,10 +1,8 @@
 package hospital;
 
-import hospital.service.AppointmentService;
-import hospital.service.AuthService;
-import hospital.service.DepartmentService;
-import hospital.service.DoctorService;
-import hospital.service.PatientService;
+import hospital.repository.*;
+import hospital.service.*;
+import hospital.service.BillingService.BillingService;
 
 // holds the HospitalFacade and repositories so the GUI stays clean
 public record AppContext(
