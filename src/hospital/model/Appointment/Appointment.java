@@ -93,4 +93,5 @@ public class Appointment  {
 
     public Patient getPatient() { return patient; }
     public Doctor getDoctor() { return doctor; }
+
 }
