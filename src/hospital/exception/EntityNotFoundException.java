@@ -1,5 +1,5 @@
 package hospital.exception;
-
+//law el haga el ayzaha mesh mawgoda
 public class EntityNotFoundException extends HospitalException {
     private final String entityType;
     private final String entityId;

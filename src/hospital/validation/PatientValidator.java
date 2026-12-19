@@ -7,6 +7,7 @@ import java.time.format.ResolverStyle;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
+//be ekhtsar bshof law el data de acceptable wala
 /**
  * All patient rules live here, so the GUI and the service apply exactly the
  * same checks (SRP, DRY).
@@ -15,9 +16,9 @@ public class PatientValidator {
     public static final String NAME = "name", PHONE = "phone", ADDRESS = "address",
             DOB = "dateOfBirth", EMERGENCY = "emergencyContact";
 
-    private static final Pattern NAME_PATTERN = Pattern.compile("[\\p{L} .'-]{3,60}");
-    private static final Pattern PHONE_PATTERN = Pattern.compile("01[0125]\\d{8}");
-    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd")
+    private static final Pattern NAME_PATTERN = Pattern.compile("[\\p{L} .'-]{3,60}"); //ay language w spaces allowed charac from 3 to 60
+    private static final Pattern PHONE_PATTERN = Pattern.compile("01[0125]\\d{8}"); //must start with 01 and sec one is 0,1,2,5 and 8 more digits
+    private static final DateTimeFormatter DATE_FORMAT = DateTimeFormatter.ofPattern("uuuu-MM-dd") //pattern
             .withResolverStyle(ResolverStyle.STRICT);
 
     public ValidationResult validate(String name, String phone, String address, LocalDate dob, String emergency) {

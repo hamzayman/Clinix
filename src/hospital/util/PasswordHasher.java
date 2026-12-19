@@ -3,8 +3,9 @@ package hospital.util;
 import java.nio.charset.StandardCharsets;
 import java.security.*;
 import java.util.HexFormat;
-
-/** Salted SHA-256. Stored format: saltHex:hashHex (good for a course project; real systems use PBKDF2/bcrypt). */
+//pass -->salted SHA-256 hash
+//fel haae'a da mesh kefaya feeh tor' secure aktr zy PBKDF2,bcrypt,scrypt or argon2
+/** Salted SHA-256. Stored format: saltHex:hashHex. */
 public final class PasswordHasher {
     private static final SecureRandom RANDOM = new SecureRandom();
     private PasswordHasher() { }
@@ -14,7 +15,7 @@ public final class PasswordHasher {
         RANDOM.nextBytes(salt);
         return HexFormat.of().formatHex(salt) + ":" + digest(salt, password);
     }
-
+    //formatHex de hawlt el 16 bit le 32 lowercase HEX : + 64 hex hash
     public static boolean matches(String password, String stored) {
         if (password == null || stored == null) return false;
         String[] parts = stored.split(":");

@@ -1,7 +1,7 @@
 package hospital.model;
 
 import java.time.LocalDate;
-
+//de el data model for one registered patient
 public class Patient extends Person {
     private final String patientId;
     private final String emergencyContact;

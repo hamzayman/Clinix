@@ -7,6 +7,7 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
+//data managment layer
 /**
  * Template Method: this class owns loading/saving (temp file + move, rollback on failure);
  * subclasses only say how one entity becomes one text line and back.
