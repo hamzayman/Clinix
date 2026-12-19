@@ -24,7 +24,7 @@ public class DepartmentService extends BaseService {
         this.validator = validator;
     }
 
-    public synchronized Department createDepartment(
+    public synchronized Department addDepartment(
             User user, String name)
             throws HospitalException {
 
@@ -63,8 +63,8 @@ public class DepartmentService extends BaseService {
         }
     }
 
-    public synchronized void assignDoctor(
-            User user, String departmentId, String doctorId)
+    public synchronized void assignDepartment(
+            User user, String doctorId, String departmentId)
             throws HospitalException {
 
         requirePermission(user, Permission.MANAGE_DEPARTMENTS);
@@ -111,6 +111,10 @@ public class DepartmentService extends BaseService {
             department.addDoctor(doctor);
             throw e;
         }
+    }
+
+    public List<Doctor> getDoctorsByDepartment(String departmentId) {
+        return doctorRepo.findByDepartment(departmentId);
     }
 
     public List<Department> searchDepartments(

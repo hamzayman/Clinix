@@ -7,6 +7,7 @@ import hospital.security.Permission;
 import hospital.validation.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 //permission --> check -->validation --> duplicate check -->repo save
@@ -20,7 +21,7 @@ public class DoctorService extends BaseService {
         this.validator = validator;
     }
 
-    public synchronized Doctor registerDoctor(
+    public synchronized Doctor addDoctor(
             User user, String name, String phone,
             String address, LocalDate dob,
             String specialty, double fee,
@@ -72,12 +73,12 @@ public class DoctorService extends BaseService {
     }
 
     public synchronized void setDoctorActive(
-            User user, String id, boolean active)
+            User user, String doctorId, boolean active)
             throws HospitalException {
 
         requirePermission(user, Permission.MANAGE_DOCTORS);
 
-        Doctor doctor = requireExisting(id);
+        Doctor doctor = requireExisting(doctorId);
         boolean old = doctor.isActive();
 
         doctor.setActive(active);
@@ -86,6 +87,35 @@ public class DoctorService extends BaseService {
             doctorRepo.save(doctor);
         } catch (StorageException e) {
             doctor.setActive(old);
+            throw e;
+        }
+    }
+
+    public synchronized void setWorkingSchedule(
+            User user, String doctorId, List<WorkingSchedule> schedule)
+            throws HospitalException {
+
+        requirePermission(user, Permission.MANAGE_DOCTORS);
+
+        Doctor doctor = requireExisting(doctorId);
+
+        requireValid(validator.validate(
+                doctor.getName(),
+                doctor.getPhone(),
+                doctor.getAddress(),
+                doctor.getDateOfBirth(),
+                doctor.getSpecialty(),
+                doctor.getConsultationFee(),
+                doctor.getAppointmentDuration(),
+                schedule));
+
+        List<WorkingSchedule> old = new ArrayList<>(doctor.getWorkingSchedule());
+        doctor.setWorkingSchedule(schedule);
+
+        try {
+            doctorRepo.save(doctor);
+        } catch (StorageException e) {
+            doctor.setWorkingSchedule(old);
             throw e;
         }
     }

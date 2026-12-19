@@ -103,7 +103,7 @@ public class DepartmentPanel extends JPanel {
         if (name == null) return;
 
         try {
-            if (d == null) service.createDepartment(user, name);
+            if (d == null) service.addDepartment(user, name);                 // CHANGED (was createDepartment)
             else service.updateDepartment(user, d.getDepartmentId(), name);
             refresh();
         } catch (HospitalException e) {
@@ -129,8 +129,9 @@ public class DepartmentPanel extends JPanel {
 
             if (choice == null) return;
             int index = java.util.Arrays.asList(names).indexOf(choice);
-            service.assignDoctor(user, d.getDepartmentId(),
-                    doctors.get(index).getDoctorId());
+            service.assignDepartment(user,                                    // CHANGED (was assignDoctor)
+                    doctors.get(index).getDoctorId(),                         // doctorId now first
+                    d.getDepartmentId());                                     // departmentId now second
             refresh();
         } catch (HospitalException e) {
             error(e);

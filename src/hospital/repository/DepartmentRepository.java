@@ -22,6 +22,7 @@ public class DepartmentRepository extends FileRepository<Department> {
         super(file, false);            // defer loading until doctorRepo is set
         this.doctorRepo = doctorRepo;
         loadFromFile();                // now safe: fromLine() can use doctorRepo
+        doctorRepo.setDepartmentRepository(this);
     }
 
     @Override
@@ -74,5 +75,14 @@ public class DepartmentRepository extends FileRepository<Department> {
                 .filter(d -> d.getName().toLowerCase().contains(k)
                         || d.getDepartmentId().toLowerCase().contains(k))
                 .toList();
+    }
+
+    public Department findByName(String name) {
+        String n = name == null ? "" : name.trim();
+
+        return findAll().stream()
+                .filter(d -> d.getName().equalsIgnoreCase(n))
+                .findFirst()
+                .orElse(null);
     }
 }

@@ -134,7 +134,7 @@ public class DoctorDialog extends JDialog {
             int minutes = Integer.parseInt(duration.getText().trim());
 
             if (existing == null) {
-                service.registerDoctor(user, name.getText(), phone.getText(),
+                service.addDoctor(user, name.getText(), phone.getText(),      // CHANGED (was registerDoctor)
                         address.getText(), birth, specialty.getText(),
                         amount, minutes, shifts);
             } else {

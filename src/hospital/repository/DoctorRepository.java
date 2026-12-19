@@ -1,6 +1,7 @@
 package hospital.repository;
 
 import hospital.exception.StorageException;
+import hospital.model.Department;
 import hospital.model.Doctor;
 import hospital.model.WorkingSchedule;
 
@@ -14,6 +15,9 @@ import java.util.List;
 import java.util.stream.Collectors;
 //write to txt,search ,read from txt
 public class DoctorRepository extends FileRepository<Doctor> {
+
+    // doctors and departments reference each other, so this is set by DepartmentRepository once it is built
+    private DepartmentRepository departmentRepo;
 
     public DoctorRepository() throws StorageException {
         this(Paths.get("data", "doctors.txt"));
@@ -103,5 +107,18 @@ public class DoctorRepository extends FileRepository<Doctor> {
                         || d.getDoctorId().toLowerCase().contains(k)
                         || d.getSpecialty().toLowerCase().contains(k))
                 .toList();
+    }
+
+    public void setDepartmentRepository(DepartmentRepository departmentRepo) {
+        this.departmentRepo = departmentRepo;
+    }
+
+    public List<Doctor> findByDepartment(String departmentId) {
+        if (departmentRepo == null) return List.of();
+
+        Department department = departmentRepo.findById(departmentId);
+
+        return department == null
+                ? List.of() : List.copyOf(department.getDoctors());
     }
 }
