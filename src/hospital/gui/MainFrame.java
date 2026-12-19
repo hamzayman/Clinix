@@ -318,14 +318,24 @@ public class MainFrame extends JFrame {
     }
 
     private JPanel buildPage(Module module) {
+        if (module == Module.PATIENTS) {
+            return new PatientPanel(user, ctx.patientService());
+        }
+        if (module == Module.DOCTORS) {
+            JPanel panel = new JPanel(new java.awt.BorderLayout());
+            JTabbedPane tabs = new JTabbedPane();
+            tabs.addTab("Doctors", new DoctorPanel(user, ctx.doctorService()));
+            tabs.addTab("Departments",
+                    new DepartmentPanel(user, ctx.departmentService(), ctx.doctorService()));
+            panel.add(tabs, java.awt.BorderLayout.CENTER);
+            return panel;
+        }
         if (module == Module.OVERVIEW) {
-
             return new PlaceholderPanel(
                     "Welcome, " + user.getFullName(),
                     "Your CareFlow dashboard will appear here."
             );
         }
-
         return new PlaceholderPanel(
                 module.getLabel(),
                 "This module is not built yet."
