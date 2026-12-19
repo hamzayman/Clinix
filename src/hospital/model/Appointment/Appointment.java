@@ -1,6 +1,9 @@
 package hospital.model.Appointment;
 
 import hospital.exception.InvalidStateException;
+import hospital.model.Doctor;
+import hospital.model.Patient;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 
@@ -12,6 +15,8 @@ public class Appointment {
     private LocalTime startTime;
     private LocalTime endTime;
     private AppointmentState state;
+    private Patient patient;
+    private Doctor doctor;
 
     public Appointment(String appointmentID, String patientId, String doctorId,
                        LocalDate date, LocalTime startTime, LocalTime endTime,
@@ -62,4 +67,8 @@ public class Appointment {
     public void cancel() throws InvalidStateException {
         state.cancel(this);
     }
+
+    public Patient getPatient() { return patient; }
+    public Doctor getDoctor() { return doctor; }
+
 }
