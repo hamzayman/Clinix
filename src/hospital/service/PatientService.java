@@ -27,7 +27,7 @@ public class PatientService extends BaseService {
         requireValid(validator.validate(name, phone, address, dob, emergencyContact));
         String n = name.trim(), ph = phone.trim();
         rejectDuplicate(null, n, ph);
-        Patient p = new Patient(nextId(), n, ph, address.trim(), dob, emergencyContact.trim(), true);
+        Patient p = new Patient(patientRepo.nextId(), n, ph, address.trim(), dob, emergencyContact.trim(), true);
         patientRepo.save(p);
         return p;
     }
@@ -77,14 +77,5 @@ public class PatientService extends BaseService {
                 !x.getPatientId().equals(ownId) && x.getPhone().equals(phone) && x.getName().equalsIgnoreCase(name));
         if (duplicate) throw new InvalidInputException(PatientValidator.PHONE,
                 "A patient with the same name and phone already exists.");
-    }
-
-    private String nextId() {
-        int max = patientRepo.findAll().stream()
-                .map(Patient::getPatientId)
-                .filter(id -> id.matches("P-\\d+"))
-                .mapToInt(id -> Integer.parseInt(id.substring(2)))
-                .max().orElse(1000);
-        return "P-" + (max + 1);
     }
 }

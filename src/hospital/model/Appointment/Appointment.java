@@ -1,4 +1,4 @@
-package hospital.model;
+package hospital.model.Appointment;
 
 import hospital.exception.InvalidStateException;
 import java.time.LocalDate;

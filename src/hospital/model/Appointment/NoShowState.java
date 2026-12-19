@@ -1,33 +1,35 @@
-package hospital.model;
+
+package hospital.model.Appointment;
 
 import hospital.exception.InvalidStateException;
 
-public class InProgressState implements AppointmentState{
+public class NoShowState implements AppointmentState {
 
     @Override
     public void checkIn(Appointment appointment) throws InvalidStateException {
         throw new InvalidStateException(
-                "Invalid Operation : Appointment Is In Completed !!"
+                "Cannot check in an appointment marked as no-show."
         );
     }
 
     @Override
     public void startConsultation(Appointment appointment) throws InvalidStateException {
         throw new InvalidStateException(
-                "Invalid Operation : Appointment Is In Completed !!"
+                "Cannot start consultation for a no-show appointment."
         );
     }
 
     @Override
     public void complete(Appointment appointment) throws InvalidStateException {
-
-            appointment.setState(new CompletedState());
+        throw new InvalidStateException(
+                "Cannot complete a no-show appointment."
+        );
     }
 
     @Override
     public void cancel(Appointment appointment) throws InvalidStateException {
         throw new InvalidStateException(
-                "Invalid Operation : Appointment Is In progress !!"
+                "Cannot cancel an appointment already marked as no-show."
         );
     }
 }
