@@ -1,10 +1,14 @@
 package hospital.model;
 
+import hospital.exception.InvalidStateException;
+
 public interface AppointmentState {
-     void checkIN();
-     void startConsult(Appointment a);
-     void complete(Appointment a);
-     void cancel (Appointment a);
-     void markNoShow(Appointment a);
-     AppointmentStatus getStatus();
+
+     void checkIn(Appointment appointment) throws InvalidStateException;
+
+     void startConsultation(Appointment appointment) throws InvalidStateException;
+
+     void complete(Appointment appointment) throws InvalidStateException;
+
+     void cancel(Appointment appointment) throws InvalidStateException;
 }
