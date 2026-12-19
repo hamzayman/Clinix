@@ -1,6 +1,6 @@
 package hospital.repository;
-
-
+import hospital.model.Doctor;
+import hospital.model.Appointment.*;
 import hospital.exception.StorageException;
 import hospital.model.Queue.QueueEntry;
 import hospital.model.Queue.QueuePriority;
@@ -11,6 +11,7 @@ import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
+
 // format: token|appointmentId|priority|status|arrivalTime|calledTime
 public class QueueRepository extends FileRepository<QueueEntry> {
     private final AppointmentRepository appointmentRepo;
@@ -38,7 +39,7 @@ public class QueueRepository extends FileRepository<QueueEntry> {
     }
 
     @Override protected String toLine(QueueEntry q) {
-        String aptId = q.getAppointment() == null ? "" : q.getAppointment().getAppointmentId();
+        String aptId = q.getAppointment() == null ? "" : q.getAppointment().getAppointmentID();
         String called = q.getCalledTime() == null ? "" : q.getCalledTime().toString();
         return String.join("|", q.getToken(), aptId, q.getPriority().name(),
                 q.getStatus().name(), q.getArrivalTime().toString(), called);
@@ -60,7 +61,8 @@ public class QueueRepository extends FileRepository<QueueEntry> {
     // uses QueueEntry.compareTo (higher priority first, then earlier arrival)
     public List<QueueEntry> findByDoctor(String doctorId) {
         return findAll().stream()
-                .filter(q -> q.getAppointment() != null && q.getAppointment().getDoctorId().equals(doctorId))
+                .filter(q -> q.getAppointment() != null
+                        && q.getAppointment().getDoctorId().equals(doctorId))
                 .sorted()
                 .toList();
     }

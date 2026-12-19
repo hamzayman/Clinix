@@ -2,51 +2,24 @@ package hospital.repository;
 
 import hospital.exception.StorageException;
 import hospital.model.Appointment.*;
-import hospital.model.Doctor;
-import hospital.model.Patient;
-
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Line format:
+ * appointmentId|patientId|doctorId|date|startTime|endTime|STATUS
+ */
 public class AppointmentRepository extends FileRepository<Appointment> {
-    private final PatientRepository patientRepo;
-    private final DoctorRepository doctorRepo;
 
-    public AppointmentRepository(Path filePath, PatientRepository patientRepo,
-                                 DoctorRepository doctorRepo) throws StorageException {
-        super(filePath, false);          // don't load yet, the repos aren't set
-        this.patientRepo = patientRepo;
-        this.doctorRepo = doctorRepo;
-        loadFromFile();                  // now it is safe to load
+    public AppointmentRepository() throws StorageException {
+        this(Paths.get("data", "appointments.txt"));
     }
 
-    @Override
-    protected String toLine(Appointment a) {
-        return a.getAppointmentID() + "|"
-                + a.getPatient().getPatientId() + "|"
-                + a.getDoctor().getDoctorId() + "|"
-                + a.getDate() + "|"
-                + a.getStartTime() + "|"
-                + a.getEndTime() + "|"
-                + a.getStatus();
-    }
-
-    @Override
-    protected Appointment fromLine(String line) throws StorageException {
-        String[] p = line.split("\\|");
-
-        Patient patient = patientRepo.findById(p[1]);
-        Doctor doctor = doctorRepo.findById(p[2]);
-        if (patient == null || doctor == null) {
-            throw new StorageException("Appointment " + p[0] + " has a missing patient or doctor", null);
-        }
-
-        return new Appointment(p[0],
-                LocalDate.parse(p[3]), LocalTime.parse(p[4]), LocalTime.parse(p[5]),
-                stateFor(AppointmentStatus.valueOf(p[6])), patient, doctor);
+    public AppointmentRepository(Path file) throws StorageException {
+        super(file);
     }
 
     @Override
@@ -54,24 +27,57 @@ public class AppointmentRepository extends FileRepository<Appointment> {
         return a.getAppointmentID();
     }
 
-    private AppointmentState stateFor(AppointmentStatus status) {
-        switch (status) {
-            case CHECKED_IN:  return new CheckedInState();
-            case IN_PROGRESS: return new InProgressState();
-            case COMPLETED:   return new CompletedState();
-            case CANCELLED:   return new CancelledState();
-            case NO_SHOW:     return new NoShowState();
-            default:          return new BookedState();
+    @Override
+    protected String toLine(Appointment a) {
+        return String.join("|",
+                a.getAppointmentID(),
+                a.getPatientId(),
+                a.getDoctorId(),
+                a.getDate().toString(),
+                a.getStartTime().toString(),
+                a.getEndTime().toString(),
+                a.getStatus().name()
+        );
+    }
+
+    @Override
+    protected Appointment fromLine(String line) throws StorageException {
+        String[] f = line.split("\\|", -1);
+        if (f.length != 7) {
+            throw new StorageException("Corrupted appointment record: " + line, null);
+        }
+        try {
+            AppointmentStatus status = AppointmentStatus.valueOf(f[6]);
+            AppointmentState state = stateFromStatus(status);
+
+            return new Appointment(
+                    f[0],
+                    f[1],
+                    f[2],
+                    LocalDate.parse(f[3]),
+                    LocalTime.parse(f[4]),
+                    LocalTime.parse(f[5]),
+                    state
+            );
+        } catch (RuntimeException e) {
+            throw new StorageException("Corrupted appointment record: " + line, e);
         }
     }
 
     public List<Appointment> findByDoctorAndDate(String doctorId, LocalDate date) {
-        List<Appointment> result = new ArrayList<>();
-        for (Appointment a : findAll()) {
-            if (a.getDoctor().getDoctorId().equals(doctorId) && a.getDate().equals(date)) {
-                result.add(a);
-            }
-        }
-        return result;
+        return findAll().stream()
+                .filter(a -> a.getDoctorId().equals(doctorId) && a.getDate().equals(date))
+                .toList();
+    }
+
+    private AppointmentState stateFromStatus(AppointmentStatus status) { //brg3 el enum value mn el text lel matching state object
+        return switch (status) {
+            case BOOKED -> new BookedState();
+            case CHECKED_IN -> new CheckedInState();
+            case IN_PROGRESS -> new InProgressState();
+            case COMPLETED -> new CompletedState();
+            case CANCELLED -> new CancelledState();
+            case NO_SHOW -> new NoShowState();
+        };
     }
 }
