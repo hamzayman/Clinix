@@ -1,10 +1,10 @@
 package hospital;
 
+import hospital.observer.EventPublisher;
 import hospital.repository.*;
 import hospital.service.*;
 import hospital.service.BillingService.BillingService;
 
-// holds the HospitalFacade and repositories so the GUI stays clean
 public record AppContext(
         HospitalFacade facade,
         UserRepository userRepo,
@@ -13,8 +13,9 @@ public record AppContext(
         PrescriptionRepository prescriptionRepo,
         MedicationRepository medicationRepo,
         InvoiceRepository invoiceRepo,
-        QueueRepository queueRepo) {
-
+        QueueRepository queueRepo,
+        EventPublisher eventPublisher
+) {
     public AuthService authService()                 { return facade.getAuthService(); }
     public PatientService patientService()           { return facade.getPatientService(); }
     public DoctorService doctorService()             { return facade.getDoctorService(); }

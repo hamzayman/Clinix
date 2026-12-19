@@ -2,6 +2,7 @@ package hospital;
 
 import hospital.exception.HospitalException;
 import hospital.gui.LoginFrame;
+import hospital.observer.EventPublisher;
 import hospital.repository.*;
 import hospital.service.*;
 import hospital.service.BillingService.BillingService;
@@ -26,6 +27,8 @@ public class Main {
                 InvoiceRepository invoiceRepo = new InvoiceRepository();
                 QueueRepository queueRepo = new QueueRepository(appointmentRepo);
 
+                EventPublisher eventPublisher = new EventPublisher();   // ← create publisher
+
                 DataSeeder.seedIfEmpty(userRepo);
                 DataSeeder.seedPatientsIfEmpty(patientRepo);
 
@@ -42,8 +45,16 @@ public class Main {
                         new ReportService(patientRepo, appointmentRepo, invoiceRepo, medicationRepo, queueRepo));
 
                 AppContext ctx = new AppContext(
-                        facade, userRepo, appointmentRepo, consultationRepo,
-                        prescriptionRepo, medicationRepo, invoiceRepo, queueRepo);
+                        facade,
+                        userRepo,
+                        appointmentRepo,
+                        consultationRepo,
+                        prescriptionRepo,
+                        medicationRepo,
+                        invoiceRepo,
+                        queueRepo,
+                        eventPublisher                                    // ← 9th argument
+                );
 
                 new LoginFrame(ctx).setVisible(true);
             } catch (HospitalException e) {

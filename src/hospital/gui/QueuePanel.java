@@ -4,12 +4,16 @@ import hospital.AppContext;
 import hospital.exception.HospitalException;
 import hospital.model.Queue.QueueEntry;
 import hospital.model.User;
+import hospital.observer.EventType;
+import hospital.observer.HospitalEvent;
+import hospital.observer.HospitalListener;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
 // Live patient queue screen
-public class QueuePanel extends JPanel {
+public class QueuePanel extends JPanel implements HospitalListener {
     private final User user;
     private final AppContext ctx;
 
@@ -70,7 +74,21 @@ public class QueuePanel extends JPanel {
 
         add(north, BorderLayout.NORTH);
         add(scroll, BorderLayout.CENTER);
+
+        if (ctx.eventPublisher() != null) {
+            ctx.eventPublisher().subscribe(this);
+        }
+
         refresh();
+    }
+
+    @Override
+    public void onEvent(HospitalEvent event) {
+        if (event == null) return;
+        if (event.type() == EventType.QUEUE_CHANGED
+                || event.type() == EventType.APPOINTMENT_CHANGED) {
+            SwingUtilities.invokeLater(this::refresh);
+        }
     }
 
     private void refresh() {
@@ -91,6 +109,10 @@ public class QueuePanel extends JPanel {
         try {
             QueueEntry next = ctx.queueService().callNext(user, doctorFilter.getText().trim());
             showBanner(true, "Called token " + next.getToken() + ".");
+            ctx.eventPublisher().publish(new HospitalEvent(
+                    EventType.QUEUE_CHANGED,
+                    "Called token " + next.getToken(),
+                    java.time.LocalDateTime.now()));
             refresh();
         } catch (HospitalException ex) {
             showBanner(false, ex.getMessage());
@@ -104,6 +126,10 @@ public class QueuePanel extends JPanel {
         try {
             ctx.queueService().markNoResponse(user, token);
             showBanner(true, "Marked " + token + " as NO_RESPONSE.");
+            ctx.eventPublisher().publish(new HospitalEvent(
+                    EventType.QUEUE_CHANGED,
+                    "Marked " + token + " as NO_RESPONSE",
+                    java.time.LocalDateTime.now()));
             refresh();
         } catch (HospitalException ex) {
             showBanner(false, ex.getMessage());

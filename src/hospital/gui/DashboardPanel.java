@@ -5,6 +5,10 @@ import hospital.exception.HospitalException;
 import hospital.model.Appointment.Appointment;
 import hospital.model.DashboardSummary;
 import hospital.model.User;
+import hospital.observer.EventType;
+import hospital.observer.HospitalEvent;
+import hospital.observer.HospitalListener;
+
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -12,7 +16,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 // Overview dashboard in Acuity light-mode style
-public class DashboardPanel extends JPanel {
+public class DashboardPanel extends JPanel implements HospitalListener {
     private final User user;
     private final AppContext ctx;
 
@@ -83,7 +87,27 @@ public class DashboardPanel extends JPanel {
 
         add(north, BorderLayout.NORTH);
         add(center, BorderLayout.CENTER);
+
+        // Subscribe to observer events
+        if (ctx.eventPublisher() != null) {
+            ctx.eventPublisher().subscribe(this);
+        }
+
         load();
+    }
+
+    @Override
+    public void onEvent(HospitalEvent event) {
+        // Refresh on any relevant change (skip harmless types if desired)
+        if (event == null) return;
+        EventType t = event.type();
+        if (t == EventType.PATIENT_CHANGED
+                || t == EventType.APPOINTMENT_CHANGED
+                || t == EventType.QUEUE_CHANGED
+                || t == EventType.STOCK_CHANGED
+                || t == EventType.PAYMENT_RECORDED) {
+            SwingUtilities.invokeLater(this::load);
+        }
     }
 
     private void load() {
