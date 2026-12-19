@@ -1,4 +1,4 @@
-package payment;
+package hospital.payment;
 
 public final class InvoiceItem {
     private final String description;

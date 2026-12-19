@@ -1,4 +1,4 @@
-package payment;
+package hospital.payment;
 
 public enum InvoiceState { 
     UNPAID,

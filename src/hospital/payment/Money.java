@@ -1,4 +1,4 @@
-package payment;
+package hospital.payment;
 //small class helper to help in calculations and decimals
 public final class Money {
     private Money() {}
