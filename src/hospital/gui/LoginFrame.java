@@ -33,13 +33,14 @@ public class LoginFrame extends JFrame {
 
     private JPanel buildBrandPanel() {
         JPanel p = new JPanel(new GridBagLayout());
-        p.setBackground(Theme.SIDEBAR);
+        p.setBackground(Theme.SIDEBAR_MIST);
+        p.setBorder(BorderFactory.createMatteBorder(0, 0, 0, 1, Theme.HAIRLINE));
         JLabel name = new JLabel("CareFlow");
-        name.setFont(Theme.TITLE.deriveFont(36f));
-        name.setForeground(Color.WHITE);
-        JLabel sub = new JLabel("Hospital Management System");
-        sub.setFont(Theme.BODY);
-        sub.setForeground(new Color(0xA9C3DB));
+        name.setFont(Theme.MODULE_TITLE.deriveFont(34f));
+        name.setForeground(Theme.INK_CHARCOAL);
+        JLabel sub = new JLabel("HOSPITAL MANAGEMENT SYSTEM");
+        sub.setFont(Theme.MICRO_LABEL);
+        sub.setForeground(Theme.MUTED_LABEL);
         GridBagConstraints c = new GridBagConstraints();
         c.gridx = 0;
         c.anchor = GridBagConstraints.WEST;

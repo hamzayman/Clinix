@@ -1,399 +1,189 @@
-
 package hospital.gui;
 
 import hospital.AppContext;
 import hospital.model.User;
-
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-
 import java.awt.*;
 import java.util.EnumMap;
 import java.util.Map;
 
+// two-column Acuity-style shell: #F8F8F8 left rail + #FFFFFF workspace
 public class MainFrame extends JFrame {
 
     private final CardLayout cards = new CardLayout();
     private final JPanel content = new JPanel(cards);
-
     private final JLabel pageTitle = new JLabel();
-
-    private final Map<Module, JButton> navButtons =
-            new EnumMap<>(Module.class);
+    private final Map<Module, JButton> navButtons = new EnumMap<>(Module.class);
 
     private final User user;
     private final AppContext ctx;
 
     public MainFrame(User user, AppContext ctx) {
-
         super("CareFlow | Hospital Management System");
-
         this.user = user;
         this.ctx = ctx;
 
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-
-        setSize(1250, 780);
-        setMinimumSize(new Dimension(1000, 650));
-
+        setSize(1240, 780);
+        setMinimumSize(new Dimension(1024, 650));
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
-
-        getContentPane().setBackground(Theme.BACKGROUND);
+        getContentPane().setBackground(Theme.WORKSPACE_WHITE);
 
         add(buildSidebar(), BorderLayout.WEST);
-        add(buildHeader(), BorderLayout.NORTH);
 
-        content.setBackground(Theme.BACKGROUND);
+        JPanel right = new JPanel(new BorderLayout());
+        right.setBackground(Theme.WORKSPACE_WHITE);
+        right.add(buildHeader(), BorderLayout.NORTH);
 
-        add(content, BorderLayout.CENTER);
-
-        // Build pages before showing the initial one.
-        buildPages();
+        content.setBackground(Theme.WORKSPACE_WHITE);
+        right.add(content, BorderLayout.CENTER);
+        add(right, BorderLayout.CENTER);
 
         show(Module.OVERVIEW);
     }
 
-    // =================================================
-    // SIDEBAR
-    // =================================================
-
     private JPanel buildSidebar() {
+        JPanel sidebar = new JPanel(new BorderLayout());
+        sidebar.setBackground(Theme.SIDEBAR_MIST);
+        sidebar.setPreferredSize(new Dimension(256, 0));
+        sidebar.setBorder(new EmptyBorder(24, 24, 20, 24));
 
-        JPanel sidebar = new JPanel();
-
-        sidebar.setLayout(new BoxLayout(sidebar, BoxLayout.Y_AXIS));
-
-        sidebar.setBackground(Theme.SIDEBAR);
-
-        sidebar.setPreferredSize(new Dimension(245, 0));
-
-        sidebar.setBorder(
-                new EmptyBorder(25, 16, 20, 16)
-        );
-
-        // Brand
-        JPanel brandPanel = new JPanel(
-                new FlowLayout(FlowLayout.LEFT, 10, 0)
-        );
-
-        brandPanel.setOpaque(false);
-        brandPanel.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel logo = new JLabel("✚");
-
-        logo.setFont(new Font("SansSerif", Font.BOLD, 27));
-        logo.setForeground(Theme.ACCENT);
+        // Top brand + nav links
+        JPanel top = new JPanel();
+        top.setLayout(new BoxLayout(top, BoxLayout.Y_AXIS));
+        top.setOpaque(false);
 
         JLabel brand = new JLabel("CareFlow");
+        brand.setFont(Theme.MODULE_TITLE);
+        brand.setForeground(Theme.INK_CHARCOAL);
+        brand.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        brand.setFont(new Font("SansSerif", Font.BOLD, 23));
-        brand.setForeground(Theme.TEXT);
+        JLabel sub = Theme.microLabel("HOSPITAL MANAGEMENT");
+        sub.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        brandPanel.add(logo);
-        brandPanel.add(brand);
+        top.add(brand);
+        top.add(Box.createVerticalStrut(4));
+        top.add(sub);
+        top.add(Box.createVerticalStrut(24));
 
-        sidebar.add(brandPanel);
-
-        JLabel brandSubtitle = new JLabel("HOSPITAL MANAGEMENT");
-
-        brandSubtitle.setFont(Theme.SMALL);
-        brandSubtitle.setForeground(Theme.MUTED);
-
-        brandSubtitle.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        brandSubtitle.setBorder(
-                new EmptyBorder(5, 5, 35, 0)
-        );
-
-        sidebar.add(brandSubtitle);
-
-        // Navigation label
-        JLabel navigationLabel = new JLabel("MAIN MENU");
-
-        navigationLabel.setFont(
-                Theme.SMALL.deriveFont(Font.BOLD)
-        );
-
-        navigationLabel.setForeground(Theme.MUTED);
-
-        navigationLabel.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        navigationLabel.setBorder(
-                new EmptyBorder(0, 8, 12, 0)
-        );
-
-        sidebar.add(navigationLabel);
-
-        // Navigation buttons
         for (Module module : Module.values()) {
+            if (!module.isVisibleTo(user)) continue;
 
-            if (!module.isVisibleTo(user)) {
-                continue;
-            }
+            JPanel page = buildPage(module);
+            content.add(page, module.name());
 
-            content.add(
-                    buildPage(module),
-                    module.name()
-            );
+            JButton nav = new JButton(module.getLabel());
+            nav.setHorizontalAlignment(SwingConstants.LEFT);
+            nav.setAlignmentX(Component.LEFT_ALIGNMENT);
+            nav.setContentAreaFilled(false);
+            nav.setBorderPainted(true);
+            nav.setFocusPainted(false);
+            nav.setOpaque(false);
+            nav.setFont(Theme.BODY.deriveFont(Font.BOLD));
+            nav.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+            nav.addActionListener(e -> show(module));
 
-            JButton button = createNavigationButton(module);
-
-            navButtons.put(module, button);
-
-            sidebar.add(button);
-
-            sidebar.add(Box.createVerticalStrut(7));
+            navButtons.put(module, nav);
+            top.add(nav);
+            top.add(Box.createVerticalStrut(8));
         }
 
-        sidebar.add(Box.createVerticalGlue());
+        // Bottom user info + logout
+        JPanel bottom = new JPanel();
+        bottom.setLayout(new BoxLayout(bottom, BoxLayout.Y_AXIS));
+        bottom.setOpaque(false);
+        bottom.setBorder(BorderFactory.createMatteBorder(1, 0, 0, 0, Theme.HAIRLINE));
 
-        // User information
-        JPanel userCard = new JPanel();
+        JLabel name = new JLabel(user.getFullName());
+        name.setFont(Theme.BODY.deriveFont(Font.BOLD));
+        name.setForeground(Theme.INK_CHARCOAL);
 
-        userCard.setLayout(
-                new BoxLayout(userCard, BoxLayout.Y_AXIS)
-        );
+        JLabel role = Theme.microLabel(user.getRole().getName());
 
-        userCard.setBackground(Theme.CARD_LIGHT);
+        JButton logoutBtn = Theme.deleteLink("Log out");
+        logoutBtn.setBorder(Theme.padding(6, 0, 0, 0));
+        logoutBtn.addActionListener(e -> logout());
 
-        userCard.setBorder(
-                new EmptyBorder(13, 13, 13, 13)
-        );
+        bottom.add(Box.createVerticalStrut(12));
+        bottom.add(name);
+        bottom.add(Box.createVerticalStrut(2));
+        bottom.add(role);
+        bottom.add(Box.createVerticalStrut(6));
+        bottom.add(logoutBtn);
 
-        userCard.setMaximumSize(
-                new Dimension(Integer.MAX_VALUE, 75)
-        );
-
-        userCard.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        JLabel userName = new JLabel(user.getFullName());
-
-        userName.setForeground(Theme.TEXT);
-        userName.setFont(Theme.BODY.deriveFont(Font.BOLD));
-
-        JLabel userRole = new JLabel(user.getRole().getName());
-
-        userRole.setForeground(Theme.MUTED);
-        userRole.setFont(Theme.SMALL);
-
-        userCard.add(userName);
-        userCard.add(Box.createVerticalStrut(5));
-        userCard.add(userRole);
-
-        sidebar.add(userCard);
-
-        sidebar.add(Box.createVerticalStrut(15));
-
-        JButton logout = Theme.button(
-                "Logout",
-                Theme.DANGER
-        );
-
-        logout.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        logout.setMaximumSize(
-                new Dimension(Integer.MAX_VALUE, 42)
-        );
-
-        logout.addActionListener(e -> logout());
-
-        sidebar.add(logout);
-
+        sidebar.add(top, BorderLayout.CENTER);
+        sidebar.add(bottom, BorderLayout.SOUTH);
         return sidebar;
     }
 
-    private JButton createNavigationButton(Module module) {
-
-        JButton button = new JButton(
-                "   " + module.getLabel()
-        );
-
-        button.setAlignmentX(Component.LEFT_ALIGNMENT);
-
-        button.setMaximumSize(
-                new Dimension(Integer.MAX_VALUE, 45)
-        );
-
-        button.setPreferredSize(
-                new Dimension(210, 45)
-        );
-
-        button.setHorizontalAlignment(
-                SwingConstants.LEFT
-        );
-
-        button.setFont(Theme.BODY);
-
-        button.setForeground(Theme.MUTED);
-
-        button.setBackground(Theme.SIDEBAR);
-
-        button.setBorder(
-                BorderFactory.createEmptyBorder(8, 10, 8, 10)
-        );
-
-        button.setFocusPainted(false);
-
-        button.setOpaque(true);
-        button.setContentAreaFilled(true);
-        button.setBorderPainted(false);
-
-        button.setCursor(
-                Cursor.getPredefinedCursor(Cursor.HAND_CURSOR)
-        );
-
-        button.addActionListener(e -> show(module));
-
-        return button;
-    }
-
-    // =================================================
-    // HEADER
-    // =================================================
-
     private JPanel buildHeader() {
+        JPanel header = new JPanel(new BorderLayout());
+        header.setBackground(Theme.WORKSPACE_WHITE);
+        header.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createMatteBorder(0, 0, 1, 0, Theme.HAIRLINE),
+                new EmptyBorder(18, 28, 16, 28)));
 
-        JPanel header = new JPanel(
-                new BorderLayout()
-        );
+        pageTitle.setFont(Theme.RECORD_TITLE);
+        pageTitle.setForeground(Theme.INK_CHARCOAL);
 
-        header.setBackground(Theme.CARD);
-
-        header.setBorder(
-                BorderFactory.createCompoundBorder(
-                        BorderFactory.createMatteBorder(
-                                0, 0, 1, 0, Theme.BORDER
-                        ),
-                        new EmptyBorder(18, 28, 18, 28)
-                )
-        );
-
-        pageTitle.setFont(Theme.HEADING);
-        pageTitle.setForeground(Theme.TEXT);
-
-        JPanel right = new JPanel(
-                new FlowLayout(FlowLayout.RIGHT, 8, 0)
-        );
-
-        right.setOpaque(false);
-
-        JLabel indicator = new JLabel("●");
-
-        indicator.setForeground(Theme.SUCCESS);
-
-        JLabel userInfo = new JLabel(
-                user.getFullName()
-                        + "   |   "
-                        + user.getRole().getName()
-        );
-
-        userInfo.setFont(Theme.BODY);
-        userInfo.setForeground(Theme.MUTED);
-
-        right.add(indicator);
-        right.add(userInfo);
-
+        JLabel status = Theme.microLabel(user.getRole().getName() + "  •  ONLINE");
         header.add(pageTitle, BorderLayout.WEST);
-        header.add(right, BorderLayout.EAST);
-
+        header.add(status, BorderLayout.EAST);
         return header;
     }
 
-    // =================================================
-    // PAGE MANAGEMENT
-    // =================================================
-
-    private void buildPages() {
-
-        for (Module module : Module.values()) {
-
-            if (!module.isVisibleTo(user)) {
-                continue;
-            }
-
-            // Pages are already added when creating the sidebar.
-            // This method is intentionally kept separate for clarity.
-        }
+    private JPanel buildPage(Module module) {
+        return switch (module) {
+            case OVERVIEW      -> new DashboardPanel(user, ctx);
+            case PATIENTS      -> new PatientPanel(user, ctx.patientService());
+            case DOCTORS       -> buildDoctorsTabs();
+            case APPOINTMENTS  -> new AppointmentPanel(user, ctx);
+            case QUEUE         -> new QueuePanel(user, ctx);
+            case CONSULTATIONS -> new ConsultationPanel(user, ctx);
+            case PHARMACY      -> new PharmacyPanel(user, ctx);
+            case BILLING       -> new BillingPanel(user, ctx);
+            case REPORTS       -> new ReportsPanel(user, ctx);
+            case USERS         -> new UsersPanel(user, ctx);
+        };
     }
 
-    private JPanel buildPage(Module module) {
-        if (module == Module.PATIENTS) {
-            return new PatientPanel(user, ctx.patientService());
-        }
-        if (module == Module.DOCTORS) {
-            JPanel panel = new JPanel(new java.awt.BorderLayout());
-            JTabbedPane tabs = new JTabbedPane();
-            tabs.addTab("Doctors", new DoctorPanel(user, ctx.doctorService()));
-            tabs.addTab("Departments",
-                    new DepartmentPanel(user, ctx.departmentService(), ctx.doctorService()));
-            panel.add(tabs, java.awt.BorderLayout.CENTER);
-            return panel;
-        }
-        if (module == Module.OVERVIEW) {
-            return new PlaceholderPanel(
-                    "Welcome, " + user.getFullName(),
-                    "Your CareFlow dashboard will appear here."
-            );
-        }
-        return new PlaceholderPanel(
-                module.getLabel(),
-                "This module is not built yet."
-        );
+    private JPanel buildDoctorsTabs() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(Theme.WORKSPACE_WHITE);
+        JTabbedPane tabs = new JTabbedPane();
+        tabs.setBackground(Theme.WORKSPACE_WHITE);
+        tabs.addTab("Doctors", new DoctorPanel(user, ctx.doctorService()));
+        tabs.addTab("Departments", new DepartmentPanel(user, ctx.departmentService(), ctx.doctorService()));
+        panel.add(tabs, BorderLayout.CENTER);
+        return panel;
     }
 
     private void show(Module module) {
-
-        if (!navButtons.containsKey(module)) {
-            return;
-        }
-
+        if (!navButtons.containsKey(module)) return;
         cards.show(content, module.name());
-
         pageTitle.setText(module.getLabel());
 
-        navButtons.forEach((m, button) -> {
-
-            boolean active = m == module;
-
-            button.setBackground(
-                    active
-                            ? Theme.SIDEBAR_ACTIVE
-                            : Theme.SIDEBAR
-            );
-
-            button.setForeground(
-                    active
-                            ? Theme.ACCENT
-                            : Theme.MUTED
-            );
-
-            button.setFont(
-                    active
-                            ? Theme.BODY.deriveFont(Font.BOLD)
-                            : Theme.BODY
-            );
+        navButtons.forEach((m, btn) -> {
+            boolean active = (m == module);
+            btn.setForeground(active ? Theme.INK_CHARCOAL : Theme.MUTED_LABEL);
+            btn.setBorder(active
+                    ? BorderFactory.createCompoundBorder(
+                            BorderFactory.createMatteBorder(0, 0, 2, 0, Theme.INK_CHARCOAL),
+                            new EmptyBorder(4, 0, 4, 0))
+                    : new EmptyBorder(4, 0, 6, 0));
         });
     }
 
-    // =================================================
-    // LOGOUT
-    // =================================================
-
     private void logout() {
-
-        int result = JOptionPane.showConfirmDialog(
-                this,
+        int result = JOptionPane.showConfirmDialog(this,
                 "Are you sure you want to log out?",
                 "Confirm Logout",
                 JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE
-        );
-
+                JOptionPane.QUESTION_MESSAGE);
         if (result == JOptionPane.YES_OPTION) {
-
             new LoginFrame(ctx).setVisible(true);
-
             dispose();
         }
     }
