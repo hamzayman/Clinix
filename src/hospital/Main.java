@@ -2,20 +2,21 @@ package hospital;
 
 import hospital.exception.HospitalException;
 import hospital.gui.LoginFrame;
-import hospital.gui.Theme;
+import hospital.observer.EventPublisher;
 import hospital.repository.*;
 import hospital.service.*;
+import hospital.service.BillingService.BillingService;
 import hospital.util.DataSeeder;
 import hospital.validation.DepartmentValidator;
 import hospital.validation.DoctorValidator;
 import hospital.validation.PatientValidator;
+import hospital.validation.PaymentValidator;
 
 import javax.swing.*;
 
 public class Main {
 
     public static void main(String[] args) {
-
 
         SwingUtilities.invokeLater(() -> {
             try {
@@ -25,8 +26,14 @@ public class Main {
                 DoctorRepository doctorRepo = new DoctorRepository();
                 DepartmentRepository departmentRepo = new DepartmentRepository(doctorRepo);
                 AppointmentRepository appointmentRepo = new AppointmentRepository();
+                ConsultationRepository consultationRepo = new ConsultationRepository();
+                PrescriptionRepository prescriptionRepo = new PrescriptionRepository();
+                InvoiceRepository invoiceRepo = new InvoiceRepository();
 
-                // Seed initial data
+                // Observer
+                EventPublisher eventPublisher = new EventPublisher();
+
+                // Seed
                 DataSeeder.seedIfEmpty(userRepo);
                 DataSeeder.seedPatientsIfEmpty(patientRepo);
 
@@ -45,13 +52,24 @@ public class Main {
                 AppointmentService appointmentService =
                         new AppointmentService(appointmentRepo, patientRepo, doctorRepo);
 
-                // Application context
+                ConsultationService consultationService =
+                        new ConsultationService(consultationRepo, prescriptionRepo, appointmentRepo);
+
+                BillingService billingService =
+                        new BillingService(invoiceRepo, new PaymentValidator());
+
+                // AppContext — exact 8 arguments in order:
+                // authService, patientService, doctorService, departmentService,
+                // appointmentService, consultationService, billingService, eventPublisher
                 AppContext ctx = new AppContext(
                         authService,
                         patientService,
                         doctorService,
                         departmentService,
-                        appointmentService
+                        appointmentService,
+                        consultationService,
+                        billingService,
+                        eventPublisher
                 );
 
                 new LoginFrame(ctx).setVisible(true);
@@ -63,7 +81,6 @@ public class Main {
                         "Startup error",
                         JOptionPane.ERROR_MESSAGE
                 );
-
                 System.exit(1);
             }
         });
