@@ -34,4 +34,10 @@ public class CompletedState implements AppointmentState{
                 "Cannot Cancel Appointment : Appointment already Completed !!"
         );
     }
+
+    @Override
+    public AppointmentStatus getStatus() {
+        return AppointmentStatus.COMPLETED;
+    }
+
 }

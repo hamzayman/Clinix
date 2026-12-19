@@ -11,4 +11,6 @@ public interface AppointmentState {
      void complete(Appointment appointment) throws InvalidStateException;
 
      void cancel(Appointment appointment) throws InvalidStateException;
+
+     AppointmentStatus getStatus();
 }

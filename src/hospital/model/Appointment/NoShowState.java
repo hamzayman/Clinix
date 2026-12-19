@@ -32,4 +32,9 @@ public class NoShowState implements AppointmentState {
                 "Cannot cancel an appointment already marked as no-show."
         );
     }
+
+    @Override
+    public AppointmentStatus getStatus() {
+        return AppointmentStatus.NO_SHOW;
+    }
 }
