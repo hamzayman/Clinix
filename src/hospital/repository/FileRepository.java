@@ -60,6 +60,12 @@ public abstract class FileRepository<T> implements Repository<T> {
         for (int i = 0; i < items.size(); i++) if (idOf(items.get(i)).equals(id)) return i;
         return -1;
     }
+    // collects all stored IDs so subclasses can pass them to IdGenerator
+    protected synchronized List<String> allIds() {
+        List<String> ids = new ArrayList<>();
+        for (T item : items) ids.add(idOf(item));
+        return ids;
+    }
 
     @Override public synchronized void save(T entity) throws StorageException {
         List<T> backup = new ArrayList<>(items);
