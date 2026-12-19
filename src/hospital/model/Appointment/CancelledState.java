@@ -32,4 +32,9 @@ public class CancelledState implements AppointmentState{
                 "Cannot Cancel : Appointment Is Already Cancelled !!"
         );
     }
+    @Override
+    public AppointmentStatus getStatus() {
+        return AppointmentStatus.CANCELLED;
+    }
+
 }
