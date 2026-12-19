@@ -20,9 +20,9 @@ public final class Theme {
 
     public static final Color DANGER = new Color(0xF16B72);
     public static final Color SUCCESS = new Color(0x38C995);
-    public static final Color TEXT    = new Color(0xE8EEF5);
+    public static final Color TEXT    = new Color(0x7A8FBC);
     public static final Color WARNING = new Color(0xE0A030);
-    public static final Color MUTED = new Color(0x91A0B5);
+    public static final Color MUTED = new Color(0x0A2345);
     public static final Color BORDER = new Color(0x29374A);
     public static final Color INPUT = new Color(0x101A29);
 

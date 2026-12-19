@@ -28,4 +28,6 @@ public class BookedState implements AppointmentState {
     public void cancel(Appointment appointment) {
         appointment.setState(new CancelledState());
     }
+
+    @Override public AppointmentStatus getStatus() { return AppointmentStatus.BOOKED; }
 }

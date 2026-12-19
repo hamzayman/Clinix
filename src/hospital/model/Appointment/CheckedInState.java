@@ -28,4 +28,6 @@ public class CheckedInState implements AppointmentState {
     public void cancel(Appointment appointment) {
         appointment.setState(new CancelledState());
     }
+
+    @Override public AppointmentStatus getStatus() { return AppointmentStatus.CHECKED_IN; }
 }
