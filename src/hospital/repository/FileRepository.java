@@ -7,7 +7,8 @@ import java.nio.file.*;
 import java.util.ArrayList;
 import java.util.List;
 
-//data managment layer
+//data managment layer owns the full load/save/delete logic
+//sublasses only provides toline ,fromline,idof
 /**
  * Template Method: this class owns loading/saving (temp file + move, rollback on failure);
  * subclasses only say how one entity becomes one text line and back.
@@ -15,10 +16,13 @@ import java.util.List;
 public abstract class FileRepository<T> implements Repository<T> {
     protected final Path filePath;
     protected final List<T> items = new ArrayList<>();
-
     protected FileRepository(Path filePath) throws StorageException {
+        this(filePath, true);
+    }
+
+    protected FileRepository(Path filePath, boolean loadNow) throws StorageException {
         this.filePath = filePath;
-        loadFromFile();
+        if (loadNow) loadFromFile();
     }
 
     protected abstract String toLine(T entity);
