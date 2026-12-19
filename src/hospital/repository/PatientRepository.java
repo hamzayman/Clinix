@@ -2,6 +2,7 @@ package hospital.repository;
 
 import hospital.exception.StorageException;
 import hospital.model.Patient;
+import hospital.util.IdGenerator;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
@@ -15,6 +16,11 @@ public class PatientRepository extends FileRepository<Patient> {
     public PatientRepository(Path file) throws StorageException { super(file); }
 
     @Override protected String idOf(Patient p) { return p.getPatientId(); }
+
+    // generates the next patient ID like P-1001
+    public synchronized String nextId() {
+        return IdGenerator.next("P", 1001, 4, allIds());
+    }
 
     @Override protected String toLine(Patient p) {
         return String.join("|", p.getPatientId(), p.getName(), p.getPhone(), p.getAddress(),
