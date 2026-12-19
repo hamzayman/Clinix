@@ -8,6 +8,8 @@ import hospital.model.Consultation.PrescriptionStatus;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -105,5 +107,16 @@ public class PrescriptionRepository extends FileRepository<Prescription> {
                 Integer.parseInt(f[6]),
                 Integer.parseInt(f[7])
         );
+    }
+
+    public List<Prescription> findPending() {
+        List<Prescription> result = new ArrayList<>();
+        for (Prescription p : findAll()) {
+            if (p.getStatus() == PrescriptionStatus.PENDING
+                    || p.getStatus() == PrescriptionStatus.PARTIALLY_DISPENSED) {
+                result.add(p);
+            }
+        }
+        return result;
     }
 }
