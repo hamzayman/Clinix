@@ -1,2 +1,3 @@
 DEP-1001|cardiology|D-1001
 DEP-1002|dermatology|D-1002
+DEP-1003|psychotherapy|D-1003

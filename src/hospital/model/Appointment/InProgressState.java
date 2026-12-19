@@ -30,9 +30,5 @@ public class InProgressState implements AppointmentState{
                 "Invalid Operation : Appointment Is In progress !!"
         );
     }
-
-    @Override
-    public AppointmentStatus getStatus() {
-        return AppointmentStatus.IN_PROGRESS;
-    }
+    @Override public AppointmentStatus getStatus() { return AppointmentStatus.IN_PROGRESS; }
 }

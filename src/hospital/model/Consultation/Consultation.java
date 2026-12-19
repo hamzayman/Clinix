@@ -29,6 +29,7 @@ public class Consultation {
         this.diagnosis = "";
         this.notes = "";
     }
+
     public void recordVitals(String bp, int hr, double temp, int o2) {
         this.bloodPressure = bp == null ? "" : bp;
         this.heartRate = hr;
@@ -48,4 +49,14 @@ public class Consultation {
     public LocalDate getDate()        { return date; }
     public String getSymptoms()       { return symptoms; }
     public String getBloodPressure()  { return bloodPressure; }
-    public int getHeartRate()         { return heartRate; }}
+    public int getHeartRate()         { return heartRate; }
+    public double getTemperature()   { return temperature; }
+    public int getOxygen()           { return oxygen; }
+    public String getDiagnosis()     { return diagnosis; }
+    public String getNotes()         { return notes; }
+    public List<String> getRequestedTests() { return List.copyOf(requestedTests); }
+    public boolean isCompleted()     { return completed; }
+
+    public void setSymptoms(String symptoms)   { this.symptoms = symptoms; }
+    public void setDiagnosis(String diagnosis) { this.diagnosis = diagnosis; }
+    public void setNotes(String notes)         { this.notes = notes; }}
