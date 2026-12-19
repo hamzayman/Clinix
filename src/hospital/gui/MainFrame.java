@@ -336,6 +336,12 @@ public class MainFrame extends JFrame {
                     "Your CareFlow dashboard will appear here."
             );
         }
+        if (module == Module.APPOINTMENTS) {
+            return new AppointmentPanel(user,
+                    ctx.appointmentService(),
+                    ctx.patientService(),
+                    ctx.doctorService());
+        }
         return new PlaceholderPanel(
                 module.getLabel(),
                 "This module is not built yet."

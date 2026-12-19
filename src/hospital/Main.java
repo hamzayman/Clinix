@@ -3,14 +3,8 @@ package hospital;
 import hospital.exception.HospitalException;
 import hospital.gui.LoginFrame;
 import hospital.gui.Theme;
-import hospital.repository.PatientRepository;
-import hospital.repository.UserRepository;
-import hospital.repository.DoctorRepository;
-import hospital.repository.DepartmentRepository;
-import hospital.service.AuthService;
-import hospital.service.PatientService;
-import hospital.service.DoctorService;
-import hospital.service.DepartmentService;
+import hospital.repository.*;
+import hospital.service.*;
 import hospital.util.DataSeeder;
 import hospital.validation.DepartmentValidator;
 import hospital.validation.DoctorValidator;
@@ -30,6 +24,7 @@ public class Main {
                 PatientRepository patientRepo = new PatientRepository();
                 DoctorRepository doctorRepo = new DoctorRepository();
                 DepartmentRepository departmentRepo = new DepartmentRepository(doctorRepo);
+                AppointmentRepository appointmentRepo = new AppointmentRepository();
 
                 // Seed initial data
                 DataSeeder.seedIfEmpty(userRepo);
@@ -47,12 +42,16 @@ public class Main {
                 DepartmentService departmentService =
                         new DepartmentService(departmentRepo, doctorRepo, new DepartmentValidator());
 
+                AppointmentService appointmentService =
+                        new AppointmentService(appointmentRepo, patientRepo, doctorRepo);
+
                 // Application context
                 AppContext ctx = new AppContext(
                         authService,
                         patientService,
                         doctorService,
-                        departmentService
+                        departmentService,
+                        appointmentService
                 );
 
                 new LoginFrame(ctx).setVisible(true);
