@@ -7,7 +7,7 @@ import hospital.security.Permission;
 import hospital.validation.*;
 
 import java.util.List;
-//el ben el gui w el department repo
+
 public class DepartmentService extends BaseService {
 
     private final DepartmentRepository departmentRepo;
@@ -62,7 +62,7 @@ public class DepartmentService extends BaseService {
             throw e;
         }
     }
-//permission check -->existence check -->duplicate check -->save -->rollback on failure
+
     public synchronized void assignDoctor(
             User user, String departmentId, String doctorId)
             throws HospitalException {
