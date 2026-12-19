@@ -1,175 +1,200 @@
 package hospital.gui;
 
+import hospital.AppContext;
 import hospital.exception.HospitalException;
-import hospital.model.User;
 import hospital.model.Appointment.Appointment;
-import hospital.service.AppointmentService;
-import hospital.service.DoctorService;
-import hospital.service.PatientService;
-import hospital.security.Permission;
-
+import hospital.model.Queue.QueuePriority;
+import hospital.model.User;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
+// Appointments scheduling, rescheduling, cancellation, and check-in
 public class AppointmentPanel extends JPanel {
-
     private final User user;
-    private final AppointmentService service;
-    private final PatientService patientService;
-    private final DoctorService doctorService;
+    private final AppContext ctx;
 
-    private final JTextField dateField = new JTextField(LocalDate.now().toString(), 12);
-    private final JButton loadBtn = Theme.button("Load", Theme.PRIMARY);
-    private final JButton bookBtn = Theme.button("Book", Theme.PRIMARY);
-    private final JButton checkInBtn = Theme.button("Check In", Theme.ACCENT);
-    private final JButton cancelBtn = Theme.button("Cancel", Theme.DANGER);
-    private final JButton rescheduleBtn = Theme.button("Reschedule", Theme.CARD_LIGHT);
-
+    private final JPanel bannerSlot = new JPanel(new BorderLayout());
+    private final JTextField dateFilter = new JTextField(LocalDate.now().toString(), 10);
     private final DefaultTableModel model = new DefaultTableModel(
-            new String[]{"ID", "Date", "Start", "End", "Patient", "Doctor", "Status"}, 0) {
+            new String[]{"ID", "Patient", "Doctor", "Date", "Time", "Status"}, 0) {
         @Override public boolean isCellEditable(int r, int c) { return false; }
     };
     private final JTable table = new JTable(model);
-    private List<Appointment> shown = List.of();
 
-    public AppointmentPanel(User user, AppointmentService service,
-                            PatientService patientService,
-                            DoctorService doctorService) {
+    public AppointmentPanel(User user, AppContext ctx) {
         this.user = user;
-        this.service = service;
-        this.patientService = patientService;
-        this.doctorService = doctorService;
+        this.ctx = ctx;
 
-        setLayout(new BorderLayout(12, 12));
-        setBackground(Theme.BACKGROUND);
-        setBorder(Theme.padding(20, 24, 20, 24));
+        setLayout(new BorderLayout(0, 14));
+        setBackground(Theme.WORKSPACE_WHITE);
+        setBorder(Theme.padding(22, 28, 22, 28));
 
-        JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        // Top toolbar
+        JPanel top = new JPanel(new BorderLayout());
         top.setOpaque(false);
-        top.add(new JLabel("Date:"));
-        top.add(dateField);
-        top.add(loadBtn);
-        top.add(bookBtn);
-        top.add(checkInBtn);
-        top.add(cancelBtn);
-        top.add(rescheduleBtn);
 
-        loadBtn.addActionListener(e -> refresh());
-        bookBtn.addActionListener(e -> openBookDialog());
-        checkInBtn.addActionListener(e -> checkIn());
-        cancelBtn.addActionListener(e -> cancel());
-        rescheduleBtn.addActionListener(e -> reschedule());
+        JPanel left = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        left.setOpaque(false);
+        Theme.styleInput(dateFilter);
+        JButton filterBtn = Theme.toolbarButton("Filter Date");
+        JButton allBtn    = Theme.toolbarButton("Show All");
+        filterBtn.addActionListener(e -> refresh(true));
+        allBtn.addActionListener(e -> refresh(false));
+        left.add(Theme.microLabel("DATE (YYYY-MM-DD)"));
+        left.add(dateFilter);
+        left.add(filterBtn);
+        left.add(allBtn);
 
-        // Only show buttons the user has permission for
-        if (!user.hasPermission(Permission.BOOK_APPOINTMENT)) {
-            bookBtn.setVisible(false);
-            cancelBtn.setVisible(false);
-            rescheduleBtn.setVisible(false);
-        }
-        if (!user.hasPermission(Permission.MANAGE_QUEUE)) {
-            checkInBtn.setVisible(false);
-        }
+        JPanel right = new JPanel(new FlowLayout(FlowLayout.RIGHT, 4, 0));
+        right.setOpaque(false);
+        JButton bookBtn    = Theme.ctaButton("+ Book");
+        JButton checkInBtn = Theme.toolbarButton("Check In");
+        JButton reschedBtn = Theme.toolbarButton("Reschedule");
+        JButton cancelBtn  = Theme.deleteLink("Cancel");
 
-        table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.setAutoCreateRowSorter(true);
-        table.setRowHeight(28);
+        bookBtn.addActionListener(e -> onBook());
+        checkInBtn.addActionListener(e -> onCheckIn());
+        reschedBtn.addActionListener(e -> onReschedule());
+        cancelBtn.addActionListener(e -> onCancel());
 
-        add(top, BorderLayout.NORTH);
-        add(new JScrollPane(table), BorderLayout.CENTER);
+        right.add(bookBtn);
+        right.add(checkInBtn);
+        right.add(reschedBtn);
+        right.add(cancelBtn);
 
-        refresh();
+        top.add(left, BorderLayout.WEST);
+        top.add(right, BorderLayout.EAST);
+
+        bannerSlot.setOpaque(false);
+
+        JPanel north = new JPanel(new BorderLayout(0, 10));
+        north.setOpaque(false);
+        north.add(top, BorderLayout.NORTH);
+        north.add(bannerSlot, BorderLayout.SOUTH);
+
+        Theme.styleTable(table);
+        JScrollPane scroll = new JScrollPane(table);
+        scroll.setBorder(BorderFactory.createMatteBorder(1, 0, 1, 0, Theme.HAIRLINE));
+        scroll.getViewport().setBackground(Theme.WORKSPACE_WHITE);
+
+        add(north, BorderLayout.NORTH);
+        add(scroll, BorderLayout.CENTER);
+        refresh(false);
     }
 
-    private Appointment selected() {
+    private void refresh(boolean filterByDate) {
+        model.setRowCount(0);
+        List<Appointment> all = ctx.appointmentRepo().findAll();
+        LocalDate target = null;
+        if (filterByDate) {
+            try { target = LocalDate.parse(dateFilter.getText().trim()); }
+            catch (Exception e) { showWarning("Enter date as YYYY-MM-DD."); return; }
+        }
+        for (Appointment a : all) {
+            if (target != null && !a.getDate().equals(target)) continue;
+            model.addRow(new Object[]{
+                    a.getAppointmentID(), a.getPatientId(), a.getDoctorId(),
+                    a.getDate(), a.getStartTime() + " - " + a.getEndTime(), a.getStatus().name()
+            });
+        }
+    }
+
+    private void onBook() {
+        JTextField pat = new JTextField("P-1001");
+        JTextField doc = new JTextField("D-1001");
+        JTextField dt  = new JTextField(LocalDate.now().toString());
+        JTextField tm  = new JTextField("09:00");
+        JPanel form = formPanel(new String[]{"Patient ID", "Doctor ID", "Date (YYYY-MM-DD)", "Start (HH:MM)"},
+                new JTextField[]{pat, doc, dt, tm});
+        if (JOptionPane.showConfirmDialog(this, form, "Book Appointment", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
+        try {
+            Appointment a = ctx.appointmentService().bookAppointment(
+                    user, pat.getText().trim(), doc.getText().trim(),
+                    LocalDate.parse(dt.getText().trim()), LocalTime.parse(tm.getText().trim()));
+            showSuccess("Appointment " + a.getAppointmentID() + " booked.");
+            refresh(false);
+        } catch (HospitalException | RuntimeException ex) {
+            showWarning(ex.getMessage());
+        }
+    }
+
+    private void onCheckIn() {
+        String id = selectedId();
+        if (id == null) return;
+        QueuePriority[] opts = QueuePriority.values();
+        QueuePriority p = (QueuePriority) JOptionPane.showInputDialog(this, "Select Priority:",
+                "Check In Patient", JOptionPane.PLAIN_MESSAGE, null, opts, QueuePriority.NORMAL);
+        if (p == null) return;
+        try {
+            var entry = ctx.queueService().checkIn(user, id, p);
+            showSuccess("Checked in. Queue token: " + entry.getToken());
+            refresh(false);
+        } catch (HospitalException ex) {
+            showWarning(ex.getMessage());
+        }
+    }
+
+    private void onReschedule() {
+        String id = selectedId();
+        if (id == null) return;
+        JTextField dt = new JTextField(LocalDate.now().toString());
+        JTextField tm = new JTextField("10:00");
+        JPanel form = formPanel(new String[]{"New Date (YYYY-MM-DD)", "New Start (HH:MM)"}, new JTextField[]{dt, tm});
+        if (JOptionPane.showConfirmDialog(this, form, "Reschedule " + id, JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
+        try {
+            Appointment a = ctx.appointmentService().reschedule(user, id,
+                    LocalDate.parse(dt.getText().trim()), LocalTime.parse(tm.getText().trim()));
+            showSuccess("Rescheduled as " + a.getAppointmentID() + ".");
+            refresh(false);
+        } catch (HospitalException | RuntimeException ex) {
+            showWarning(ex.getMessage());
+        }
+    }
+
+    private void onCancel() {
+        String id = selectedId();
+        if (id == null) return;
+        if (JOptionPane.showConfirmDialog(this, "Cancel appointment " + id + "?",
+                "Confirm Cancel", JOptionPane.YES_NO_OPTION) != JOptionPane.YES_OPTION) return;
+        try {
+            ctx.appointmentService().cancelAppointment(user, id);
+            showSuccess("Appointment " + id + " cancelled.");
+            refresh(false);
+        } catch (HospitalException ex) {
+            showWarning(ex.getMessage());
+        }
+    }
+
+    private String selectedId() {
         int row = table.getSelectedRow();
-        if (row < 0) return null;
-        return shown.get(table.convertRowIndexToModel(row));
+        if (row < 0) { showWarning("Select an appointment first."); return null; }
+        return String.valueOf(model.getValueAt(row, 0));
     }
 
-    private void refresh() {
-        try {
-            LocalDate date = LocalDate.parse(dateField.getText().trim());
-            // Load all appointments for that date across all doctors
-            // (we call getDoctorSchedule for each doctor or filter by appointment repo)
-            // Simpler: use patientAppointments? We'll load via service helper
-            // Here we assume the service can list by date via getDoctorSchedule per doctor
-            // For simplicity, collect across doctors:
-            shown = doctorService.searchDoctors(user, "").stream()
-                    .flatMap(d -> {
-                        try {
-                            return service.getDoctorSchedule(user, d.getDoctorId(), date).stream();
-                        } catch (HospitalException ex) {
-                            return java.util.stream.Stream.empty();
-                        }
-                    })
-                    .sorted((a, b) -> a.getStartTime().compareTo(b.getStartTime()))
-                    .toList();
+    private void showSuccess(String msg) {
+        bannerSlot.removeAll();
+        bannerSlot.add(Theme.mintBanner(msg, () -> bannerSlot.removeAll()), BorderLayout.CENTER);
+        bannerSlot.revalidate();
+        bannerSlot.repaint();
+    }
 
-            model.setRowCount(0);
-            for (Appointment a : shown) {
-                model.addRow(new Object[]{
-                        a.getAppointmentID(),
-                        a.getDate(),
-                        a.getStartTime(),
-                        a.getEndTime(),
-                        a.getPatientId(),
-                        a.getDoctorId(),
-                        a.getStatus().name()
-                });
-            }
-        } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, ex.getMessage(),
-                    "Error", JOptionPane.ERROR_MESSAGE);
+    private void showWarning(String msg) {
+        bannerSlot.removeAll();
+        bannerSlot.add(Theme.creamBanner(msg, null, null), BorderLayout.CENTER);
+        bannerSlot.revalidate();
+        bannerSlot.repaint();
+    }
+
+    private JPanel formPanel(String[] labels, JTextField[] fields) {
+        JPanel p = new JPanel(new GridLayout(labels.length, 2, 8, 8));
+        for (int i = 0; i < labels.length; i++) {
+            p.add(new JLabel(labels[i]));
+            p.add(fields[i]);
         }
-    }
-
-    private void openBookDialog() {
-        AppointmentDialog dlg = new AppointmentDialog(
-                SwingUtilities.getWindowAncestor(this),
-                user, service, patientService, doctorService);
-        dlg.setVisible(true);
-        if (dlg.isSaved()) refresh();
-    }
-
-    private void checkIn() {
-        Appointment a = selected();
-        if (a == null) return;
-        try {
-            service.checkIn(user, a.getAppointmentID());
-            refresh();
-        } catch (HospitalException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),
-                    "Check-in error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void cancel() {
-        Appointment a = selected();
-        if (a == null) return;
-        int ok = JOptionPane.showConfirmDialog(this,
-                "Cancel appointment " + a.getAppointmentID() + "?",
-                "Confirm", JOptionPane.YES_NO_OPTION);
-        if (ok != JOptionPane.YES_OPTION) return;
-        try {
-            service.cancelAppointment(user, a.getAppointmentID());
-            refresh();
-        } catch (HospitalException e) {
-            JOptionPane.showMessageDialog(this, e.getMessage(),
-                    "Cancel error", JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void reschedule() {
-        Appointment a = selected();
-        if (a == null) return;
-
-        AppointmentDialog dlg = new AppointmentDialog(
-                SwingUtilities.getWindowAncestor(this),
-                user, service, patientService, doctorService);
-        dlg.setVisible(true);
-        if (dlg.isSaved()) refresh();
+        return p;
     }
 }
