@@ -29,19 +29,53 @@ public class BillingService extends BaseService {
 
     public synchronized Invoice generateInvoice(User user, String patientId, double consultationFee)
             throws HospitalException {
+        return generateInvoice(user, patientId, VisitCharges.consultationOnly(consultationFee));
+    }
+
+    // prices the visit with a Decorator chain: consultation + extra service + medication - discount
+    public synchronized Invoice generateInvoice(User user, String patientId, VisitCharges visit)
+            throws HospitalException {
         requirePermission(user, Permission.GENERATE_INVOICE);
         if (patientId == null || patientId.isBlank()) {
             throw new InvalidInputException("patientId", "Patient ID is required.");
         }
-        if (Double.isNaN(consultationFee) || consultationFee < 0) {
+        if (visit == null) {
+            throw new InvalidInputException("visit", "Invoice details are required.");
+        }
+        if (Double.isNaN(visit.consultationFee()) || visit.consultationFee() < 0) {
             throw new InvalidInputException("consultationFee", "Consultation fee cannot be negative.");
         }
-        Invoice inv = new Invoice(invoiceRepo.nextId(), patientId.trim(), LocalDate.now());
-        if (consultationFee > 0) {
-            inv.addItem(new InvoiceItem("Consultation Fee", 1, consultationFee));
+
+        Charge charge = new ConsultationCharge(visit.consultationFee());
+
+        if (visit.hasExtraService()) {
+            if (Double.isNaN(visit.extraPrice()) || visit.extraPrice() < 0) {
+                throw new InvalidInputException("extraPrice", "Extra service price cannot be negative.");
+            }
+            charge = new ExtraServiceDecorator(charge, visit.extraService().trim(), visit.extraPrice());
         }
-        invoiceRepo.save(inv);
-        return inv;
+        if (visit.hasMedication()) {
+            if (visit.medicationQuantity() <= 0) {
+                throw new InvalidInputException("medicationQuantity", "Medication quantity must be at least 1.");
+            }
+            if (Double.isNaN(visit.medicationUnitPrice()) || visit.medicationUnitPrice() < 0) {
+                throw new InvalidInputException("medicationPrice", "Medication unit price cannot be negative.");
+            }
+            charge = new MedicationDecorator(charge, visit.medicationName().trim(),
+                    visit.medicationQuantity(), visit.medicationUnitPrice());
+        }
+        if (Double.isNaN(visit.discount()) || visit.discount() < 0) {
+            throw new InvalidInputException("discount", "Discount cannot be negative.");
+        }
+        if (visit.discount() > charge.getAmount()) {
+            throw new InvalidInputException("discount",
+                    "Discount cannot be more than the charges (EGP " + Money.round(charge.getAmount()) + ").");
+        }
+        if (visit.discount() > 0) {
+            charge = new DiscountDecorator(charge, visit.discount());
+        }
+
+        return generateInvoice(user, patientId, charge);
     }
 
     // builds an invoice directly from a decorated Charge chain
@@ -55,7 +89,9 @@ public class BillingService extends BaseService {
             throw new InvalidInputException("charge", "Charge must be valid.");
         }
         Invoice inv = new Invoice(invoiceRepo.nextId(), patientId.trim(), LocalDate.now());
-        inv.addItem(new InvoiceItem(charge.getDescription(), 1, charge.getAmount()));
+        if (charge.getAmount() > 0) {
+            inv.addItem(new InvoiceItem(charge.getDescription(), 1, charge.getAmount()));
+        }
         invoiceRepo.save(inv);
         return inv;
     }
