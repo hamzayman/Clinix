@@ -5,35 +5,38 @@ import javax.swing.border.Border;
 import javax.swing.table.JTableHeader;
 import java.awt.*;
 
-// Acuity Scheduling light-mode design tokens and reusable Swing helpers
+// Chic Acuity-inspired light-mode design tokens and reusable Swing helpers
 public final class Theme {
 
-    // Acuity Scheduling tokens
-    public static final Color WORKSPACE_WHITE = new Color(0xFFFFFF);
-    public static final Color SIDEBAR_MIST    = new Color(0xF8F8F8);
-    public static final Color HAIRLINE        = new Color(0xEEEEEE);
-    public static final Color TOOLBAR_GRAY    = new Color(0xEBEBEB);
-    public static final Color MUTED_LABEL     = new Color(0x909090);
-    public static final Color INK_CHARCOAL    = new Color(0x1E1E1E);
-    public static final Color ACTION_CHARCOAL = new Color(0x313131);
-    public static final Color DELETE_ROSE     = new Color(0xB76C6D);
+    // --- Chic light palette ---
+    public static final Color WORKSPACE_WHITE = new Color(0xFFFFFF); // main canvas
+    public static final Color SIDEBAR_MIST    = new Color(0xF4F6F8); // light cool gray sidebar
+    public static final Color HAIRLINE        = new Color(0xE2E6EA); // subtle borders
 
-    public static final Color MINT_BANNER     = new Color(0xCEEDDB);
-    public static final Color FOREST_RULE     = new Color(0x427660);
-    public static final Color PINE_ICON       = new Color(0x34614B);
-    public static final Color SAGE_INK        = new Color(0x56685E);
+    public static final Color TOOLBAR_GRAY    = new Color(0xECEFF1); // utility buttons
+    public static final Color MUTED_LABEL     = new Color(0x6B7280); // secondary text
 
-    public static final Color CREAM_WARNING   = new Color(0xFEFCEF);
-    public static final Color OLIVE_ALERT     = new Color(0x816C44);
+    public static final Color INK_CHARCOAL    = new Color(0x1F2937); // primary dark text
+    public static final Color ACTION_CHARCOAL = new Color(0x111827); // CTA button bg
+    public static final Color DELETE_ROSE     = new Color(0xDC2626); // destructive / delete
 
-    // Existing aliases mapped to the light-mode palette so existing panels stay consistent
+    // Status / banners
+    public static final Color MINT_BANNER     = new Color(0xD1FAE5); // soft mint
+    public static final Color FOREST_RULE     = new Color(0x059669); // confirmation accent
+    public static final Color PINE_ICON       = new Color(0x047857); // check icon
+    public static final Color SAGE_INK        = new Color(0x065F46); // banner text
+
+    public static final Color CREAM_WARNING   = new Color(0xFFFBEB); // soft cream
+    public static final Color OLIVE_ALERT     = new Color(0xB45309); // warning accent
+
+    // --- Aliases so existing panels stay consistent ---
     public static final Color SIDEBAR        = SIDEBAR_MIST;
-    public static final Color SIDEBAR_ACTIVE = TOOLBAR_GRAY;
+    public static final Color SIDEBAR_ACTIVE = new Color(0xE5E7EB);
     public static final Color BACKGROUND     = WORKSPACE_WHITE;
     public static final Color CARD           = WORKSPACE_WHITE;
-    public static final Color CARD_LIGHT     = SIDEBAR_MIST;
+    public static final Color CARD_LIGHT     = new Color(0xF9FAFB);
     public static final Color PRIMARY        = ACTION_CHARCOAL;
-    public static final Color ACCENT         = INK_CHARCOAL;
+    public static final Color ACCENT         = new Color(0x2563EB);
     public static final Color DANGER         = DELETE_ROSE;
     public static final Color SUCCESS        = FOREST_RULE;
     public static final Color TEXT           = INK_CHARCOAL;
@@ -56,7 +59,7 @@ public final class Theme {
 
     private Theme() { }
 
-    // High-emphasis Action Charcoal (#313131) button
+    // High-emphasis Action Charcoal button
     public static JButton button(String text, Color bg) {
         JButton b = new JButton(text);
         b.setBackground(bg);
@@ -74,7 +77,7 @@ public final class Theme {
         return button(text, ACTION_CHARCOAL);
     }
 
-    // Neutral Toolbar Gray (#EBEBEB) utility button
+    // Neutral Toolbar Gray utility button
     public static JButton toolbarButton(String text) {
         JButton b = new JButton(text);
         b.setBackground(TOOLBAR_GRAY);
@@ -88,7 +91,7 @@ public final class Theme {
         return b;
     }
 
-    // Plain-text Delete Rose (#B76C6D) destructive action
+    // Plain-text destructive action
     public static JButton deleteLink(String text) {
         JButton b = new JButton(text);
         b.setForeground(DELETE_ROSE);
@@ -102,7 +105,7 @@ public final class Theme {
         return b;
     }
 
-    // Dismissible Mint confirmation banner (#CEEDDB + 4px #427660 left border)
+    // Dismissible Mint confirmation banner
     public static JPanel mintBanner(String message, Runnable onClose) {
         JPanel banner = new JPanel(new BorderLayout(12, 0));
         banner.setBackground(MINT_BANNER);
@@ -137,7 +140,7 @@ public final class Theme {
         return banner;
     }
 
-    // Persistent Cream warning banner (#FEFCEF) with optional inline action button
+    // Persistent Cream warning banner with optional inline action button
     public static JPanel creamBanner(String message, String actionLabel, Runnable onAction) {
         JPanel banner = new JPanel(new BorderLayout(12, 0));
         banner.setBackground(CREAM_WARNING);
@@ -181,7 +184,7 @@ public final class Theme {
         table.setRowHeight(34);
         table.setShowVerticalLines(false);
         table.setGridColor(HAIRLINE);
-        table.setSelectionBackground(SIDEBAR_MIST);
+        table.setSelectionBackground(new Color(0xDBEAFE)); // soft blue selection
         table.setSelectionForeground(INK_CHARCOAL);
         JTableHeader h = table.getTableHeader();
         h.setBackground(WORKSPACE_WHITE);
