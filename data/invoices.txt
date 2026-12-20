@@ -1,0 +1,2 @@
+INV-1001|P-1001|2026-12-20|0.0|Consultation Fee + 20~1~500.0;ECG~1~250.0|
+INV-1002|P-1001|2026-12-20|0.0|Consultation Fee + lab test - Discount (EGP 20.0)~1~580.0|PAY-001~200.0~2026-12-20~Cash

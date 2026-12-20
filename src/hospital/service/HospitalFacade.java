@@ -15,6 +15,7 @@ import java.time.LocalTime;
 import java.util.Map;
 
 // Facade: single entry point for the GUI so screens don't depend on every service
+
 public class HospitalFacade {
     private final AuthService authService;
     private final PatientService patientService;

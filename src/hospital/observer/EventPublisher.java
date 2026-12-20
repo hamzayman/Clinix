@@ -2,7 +2,7 @@ package hospital.observer;
 
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
-
+//keep a list of listeners and notify all of them when an event is published
 public class EventPublisher {
 
     private final List<HospitalListener> listeners = new CopyOnWriteArrayList<>();

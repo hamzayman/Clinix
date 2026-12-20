@@ -5,6 +5,7 @@ import hospital.exception.HospitalException;
 import hospital.model.User;
 import hospital.payment.Invoice;
 import hospital.payment.Payment;
+import hospital.service.BillingService.VisitCharges;
 import hospital.validation.PaymentValidator;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
@@ -88,17 +89,42 @@ public class BillingPanel extends JPanel {
     private void onNewInvoice() {
         JTextField pat = new JTextField("P-1001");
         JTextField fee = new JTextField("500");
-        JPanel p = new JPanel(new GridLayout(2, 2, 8, 8));
+        JTextField extra = new JTextField();
+        JTextField extraPrice = new JTextField("0");
+        JTextField med = new JTextField();
+        JTextField medQty = new JTextField("1");
+        JTextField medPrice = new JTextField("0");
+        JTextField disc = new JTextField("0");
+        JPanel p = new JPanel(new GridLayout(8, 2, 8, 8));
         p.add(new JLabel("Patient ID")); p.add(pat);
         p.add(new JLabel("Consultation Fee (EGP)")); p.add(fee);
+        p.add(new JLabel("Extra service (optional)")); p.add(extra);
+        p.add(new JLabel("Extra service price (EGP)")); p.add(extraPrice);
+        p.add(new JLabel("Medication (optional)")); p.add(med);
+        p.add(new JLabel("Medication quantity")); p.add(medQty);
+        p.add(new JLabel("Medication unit price (EGP)")); p.add(medPrice);
+        p.add(new JLabel("Discount (EGP)")); p.add(disc);
         if (JOptionPane.showConfirmDialog(this, p, "Generate Invoice", JOptionPane.OK_CANCEL_OPTION) != JOptionPane.OK_OPTION) return;
         try {
-            Invoice inv = ctx.billingService().generateInvoice(user, pat.getText().trim(), Double.parseDouble(fee.getText().trim()));
+            VisitCharges visit = new VisitCharges(number(fee), extra.getText(), number(extraPrice),
+                    med.getText(), whole(medQty), number(medPrice), number(disc));
+            Invoice inv = ctx.billingService().generateInvoice(user, pat.getText().trim(), visit);
             showBanner(true, "Invoice " + inv.getInvoiceId() + " generated.");
             refresh();
         } catch (HospitalException | RuntimeException ex) {
             showBanner(false, ex.getMessage());
         }
+    }
+
+    // blank field counts as zero
+    private static double number(JTextField f) {
+        String t = f.getText().trim();
+        return t.isEmpty() ? 0 : Double.parseDouble(t);
+    }
+
+    private static int whole(JTextField f) {
+        String t = f.getText().trim();
+        return t.isEmpty() ? 0 : Integer.parseInt(t);
     }
 
     private void onAddCharge() {
