@@ -1,0 +1,146 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="pkg1" name="6. Package Diagram">
+    <mxGraphModel dx="1414" dy="783" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1250" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;fontColor=#111827;" value="CareFlow — Package Diagram (Layered Architecture)" vertex="1">
+          <mxGeometry height="35" width="610" x="320" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.gui&lt;/b&gt;&lt;br&gt;LoginFrame, MainFrame, PatientPanel, DoctorPanel, DepartmentPanel, Theme" vertex="1">
+          <mxGeometry height="90" width="360" x="440" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.service&lt;/b&gt;&lt;br&gt;HospitalFacade, BaseService, 10 Services, BillingService.*" vertex="1">
+          <mxGeometry height="90" width="360" x="440" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.repository&lt;/b&gt;&lt;br&gt;Repository&lt;T&gt;, FileRepository&lt;T&gt;, 10 Concrete Repositories" vertex="1">
+          <mxGeometry height="110" width="240" x="500" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.exception&lt;/b&gt;&lt;br&gt;HospitalException &amp; 7 Subclasses" vertex="1">
+          <mxGeometry height="100" width="240" x="40" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.util&lt;/b&gt;&lt;br&gt;IdGenerator, PasswordHasher" vertex="1">
+          <mxGeometry height="100" width="240" x="900" y="385" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.model&lt;/b&gt;&lt;br&gt;Person, Patient, Doctor, User, Department, Medication, Appointment.*, Consultation.*, Prescription.*, Queue.*" vertex="1">
+          <mxGeometry height="110" width="290" x="40" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.security&lt;/b&gt;&lt;br&gt;Role, RoleFactory, 5 Role classes, Permission" vertex="1">
+          <mxGeometry height="110" width="240" x="370" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.payment&lt;/b&gt;&lt;br&gt;Invoice, InvoiceItem, Payment, InvoiceState, Charge decorators" vertex="1">
+          <mxGeometry height="110" width="240" x="650" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="shape=folder;fontStyle=0;spacingTop=10;tabWidth=100;tabHeight=12;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#F9FAFB;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;align=center;verticalAlign=top;" value="&lt;b&gt;hospital.validation&lt;/b&gt;&lt;br&gt;Rules, ValidationResult, Patient/Doctor/Payment Validators" vertex="1">
+          <mxGeometry height="110" width="260" x="930" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="100" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.501;entryY=0.115;entryPerimeter=0;entryDx=0;entryDy=0;" target="11">
+          <mxGeometry relative="1" x="-0.1519" as="geometry" />
+        </mxCell>
+        <mxCell id="101" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5000;entryY=0;entryPerimeter=0;" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="102" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.516;entryY=0.117;entryPerimeter=0;entryDx=0;entryDy=0;" target="15">
+          <mxGeometry relative="1" x="-0.0275" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="560" />
+              <mxPoint x="185" y="560" />
+              <mxPoint x="185" y="652.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="103" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.491;entryY=0.086;entryPerimeter=0;entryDx=0;entryDy=0;" target="16">
+          <mxGeometry relative="1" x="-0.04" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="560" />
+              <mxPoint x="490" y="560" />
+              <mxPoint x="490" y="649.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="104" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.498;entryY=0.117;entryPerimeter=0;entryDx=0;entryDy=0;" target="17">
+          <mxGeometry relative="1" x="-0.0396" as="geometry">
+            <Array as="points">
+              <mxPoint x="620" y="560" />
+              <mxPoint x="769.5" y="560" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="105" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryPerimeter=0;" target="14">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="106" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1.0000;entryY=0.5;entryPerimeter=0;" target="13">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="107" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0;exitY=0.2;exitPerimeter=0;entryX=0.498;entryY=0.12;entryPerimeter=0;entryDx=0;entryDy=0;" target="13">
+          <mxGeometry relative="1" x="-0.0256" as="geometry">
+            <Array as="points">
+              <mxPoint x="159.5" y="228" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="108" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.897;entryY=0.091;entryPerimeter=0;entryDx=0;entryDy=0;" target="15">
+          <mxGeometry relative="1" x="-0.017" as="geometry">
+            <Array as="points">
+              <mxPoint x="300.1" y="255" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="109" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0;exitY=0.8;exitPerimeter=0;entryX=0.1250;entryY=0;entryPerimeter=0;" target="16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="282" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="110" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=1;exitY=0.85;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;entryDx=50;entryDy=12;" target="17">
+          <mxGeometry relative="1" x="-0.0298" as="geometry">
+            <Array as="points">
+              <mxPoint x="820" y="286.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="111" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=1;exitY=0.4;exitPerimeter=0;entryX=0.505;entryY=0.103;entryPerimeter=0;entryDx=0;entryDy=0;" target="14">
+          <mxGeometry relative="1" x="-0.0283" as="geometry">
+            <Array as="points">
+              <mxPoint x="1020" y="246" />
+              <mxPoint x="1020" y="395.3" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="112" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=1;exitY=0.15;exitPerimeter=0;entryX=0.905;entryY=0.094;entryPerimeter=0;entryDx=0;entryDy=0;" target="18">
+          <mxGeometry relative="1" x="-0.012" as="geometry">
+            <Array as="points">
+              <mxPoint x="1165.3" y="223.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="113" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0;exitY=0.5;exitPerimeter=0;entryX=1.0000;entryY=0.5;entryPerimeter=0;" target="17">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="114" edge="1" parent="1" source="18" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5000;entryY=1;entryPerimeter=0;" target="15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1060" y="790" />
+              <mxPoint x="185" y="790" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="115" edge="1" parent="1" source="15" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryPerimeter=0;" target="16">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="116" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#374151;strokeWidth=1.2;exitX=0;exitY=0.5;exitPerimeter=0;entryX=0.0000;entryY=0.5;entryPerimeter=0;" target="15">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="20" y="105" />
+              <mxPoint x="20" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="300" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;fontSize=11;fontColor=#374151;strokeColor=#9CA3AF;dashed=1;fillColor=none;spacing=6;" value="&lt;b&gt;Legend:&lt;/b&gt; dashed arrow = «use» dependency (A uses B).&lt;br&gt;&lt;b&gt;Note:&lt;/b&gt; every package may throw exceptions from hospital.exception; arrows from gui, security and validation are omitted for readability. DataSeeder lives in the root package next to Main, so util has no cycle with repository." vertex="1">
+          <mxGeometry height="75" width="680" x="330" y="830" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
