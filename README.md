@@ -57,9 +57,7 @@ The sidebar only shows the modules a user is allowed to use, and every service m
 |---|---|
 | ![Login](docs/login.png) | ![Dashboard](docs/dashboard.png) |
 
-| Patient queue | Billing |
-|---|---|
-| ![Queue](docs/queue.png) | ![Billing](docs/billing.png) |
+
 
 ## 🔐 Roles and permissions
 
