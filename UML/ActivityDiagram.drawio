@@ -1,0 +1,105 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="act1" name="5. Activity Diagram (Visit Workflow)">
+    <mxGraphModel dx="1414" dy="783" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=16;fontStyle=1;fontColor=#111827;" value="Activity Diagram — End-to-End Patient Visit Workflow" vertex="1">
+          <mxGeometry height="35" width="540" x="280" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#111827;strokeColor=#111827;" value="" vertex="1">
+          <mxGeometry height="28" width="28" x="536" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Register or Select Patient" vertex="1">
+          <mxGeometry height="44" width="230" x="435" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Book Appointment (BOOKED)" vertex="1">
+          <mxGeometry height="44" width="230" x="435" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Patient Arrives -&gt; Check In &amp; Assign Queue Token (CHECKED_IN)" vertex="1">
+          <mxGeometry height="48" width="260" x="420" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Doctor Calls Next Patient" vertex="1">
+          <mxGeometry height="44" width="230" x="435" y="345" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=11;" value="Patient Responds?" vertex="1">
+          <mxGeometry height="75" width="110" x="495" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Mark NO_RESPONSE / NO_SHOW" vertex="1">
+          <mxGeometry height="48" width="190" x="730" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Start Consultation (IN_PROGRESS) Record Vitals, Diagnosis &amp; Notes" vertex="1">
+          <mxGeometry height="50" width="270" x="415" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#F3F4F6;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=11;" value="Medication Prescribed?" vertex="1">
+          <mxGeometry height="75" width="110" x="495" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Create Prescription (PENDING)" vertex="1">
+          <mxGeometry height="44" width="210" x="730" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Pharmacist Checks Stock &amp; Dispenses Medication" vertex="1">
+          <mxGeometry height="48" width="210" x="730" y="685" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Complete Consultation (COMPLETED) &amp; Generate Invoice (UNPAID)" vertex="1">
+          <mxGeometry height="50" width="270" x="415" y="705" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;fillColor=#FFFFFF;strokeColor=#1F2937;strokeWidth=1.5;fontColor=#111827;fontSize=12;" value="Accountant Records Payment (PARTIALLY_PAID / PAID)" vertex="1">
+          <mxGeometry height="48" width="250" x="425" y="785" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="ellipse;shape=doubleEllipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#111827;strokeColor=#111827;fontColor=#FFFFFF;" value="" vertex="1">
+          <mxGeometry height="32" width="32" x="534" y="860" as="geometry" />
+        </mxCell>
+        <mxCell id="17" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="4" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="5" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="6" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="9" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="10" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="24" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="12" value="[Yes]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="13" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="14" value="[No]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="29" edge="1" parent="1" source="14" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="30" edge="1" parent="1" source="15" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#374151;strokeWidth=1.4;fontColor=#111827;fontSize=11;endArrow=open;endFill=0;" target="16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="950" y="452" />
+              <mxPoint x="950" y="876" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
